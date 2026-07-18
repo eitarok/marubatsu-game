@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="6×6盤面で遊ぶ無料の五目並べゲーム。5個並べて勝利、消えるルールでは6個目を置くと一番古いコマが消えます。" />
+    <meta name="theme-color" content="#f6f3eb" />
+    <title>消える五目並べ | 6×6の無料ゲーム</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20260718-3" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="消えるマルバツ トップへ"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>消えるマルバツ</span></a>
+      <nav aria-label="サイトメニュー"><a href="index.html">三目並べ</a><a href="gravity.html">立体四目</a><a href="how-to-play.html">遊び方</a><a href="faq.html">よくある質問</a></nav>
+    </header>
+
+    <main>
+      <div class="ad-space ad-top" aria-label="広告枠"><span>広告</span></div>
+
+      <section class="game-shell" id="game" aria-labelledby="four-title">
+        <div class="game-heading">
+          <p class="eyebrow">6×6の盤面で5つ並べる</p>
+          <h1 id="four-title">消える五目並べ</h1>
+          <p>6個目で古いコマが消える、読み合いの五目ゲーム。</p>
+        </div>
+
+        <div class="game-layout">
+          <aside class="settings" aria-label="ゲーム設定">
+            <div class="setting-group">
+              <span class="setting-label">遊び方</span>
+              <div class="segmented" role="group" aria-label="遊び方を選ぶ">
+                <button class="segment active" type="button" data-mode="cpu">一人で遊ぶ</button>
+                <button class="segment" type="button" data-mode="human">二人で遊ぶ</button>
+              </div>
+            </div>
+
+            <div class="setting-group" id="side-setting">
+              <span class="setting-label">あなたの順番</span>
+              <div class="segmented" role="group" aria-label="先攻後攻を選ぶ">
+                <button class="segment active" type="button" data-side="X">先攻</button>
+                <button class="segment" type="button" data-side="O">後攻</button>
+              </div>
+            </div>
+
+            <div class="setting-group" id="difficulty-setting">
+              <span class="setting-label">むずかしさ</span>
+              <div class="difficulty" role="group" aria-label="難易度を選ぶ">
+                <button type="button" data-difficulty="easy">かんたん</button>
+                <button class="active" type="button" data-difficulty="normal">ふつう</button>
+                <button type="button" data-difficulty="hard">むずかしい</button>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <span class="setting-label">追加ルール</span>
+              <div class="segmented" role="group" aria-label="コマが消えるルールを選ぶ">
+                <button class="segment active" type="button" data-vanish="true">消える</button>
+                <button class="segment" type="button" data-vanish="false">消えない</button>
+              </div>
+            </div>
+
+            <div class="rule-card">
+              <span class="rule-icon" aria-hidden="true">6</span>
+              <p id="rule-description"><strong>消えるルール</strong><br />自分の6個目を置くと、一番古いコマが消えます。</p>
+            </div>
+          </aside>
+
+          <div class="play-area">
+            <div class="scoreboard" aria-label="対戦スコア">
+              <div><span id="x-label">あなた</span><strong class="x-color">×</strong><b id="x-score">0</b></div>
+              <span class="score-divider">-</span>
+              <div><b id="o-score">0</b><strong class="o-color">○</strong><span id="o-label">CPU</span></div>
+            </div>
+            <div class="status" id="status" role="status" aria-live="polite">あなた（×）の番です</div>
+            <div class="board six-board" id="board" role="grid" aria-label="五目並べの6×6盤面"></div>
+            <button class="new-game board-reset" id="new-game" type="button">新規ゲーム</button>
+            <div class="piece-guide" aria-live="polite"><span class="guide-dot"></span><span id="piece-guide">点滅しているコマが次に消えます</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ad-space ad-middle" aria-label="広告枠"><span>広告</span></div>
+
+      <section class="content-section">
+        <p class="section-kicker">FIVE IN A ROW</p>
+        <h2>五目並べのルール</h2>
+        <div class="steps">
+          <article><span>1</span><h3>6×6に置く</h3><p>×と○を交互に、空いているマスへ置きます。</p></article>
+          <article><span>2</span><h3>5つ並べる</h3><p>たて・よこ・ななめに5つ並べたら勝ちです。</p></article>
+          <article><span>3</span><h3>6個目で消える</h3><p>消えるモードでは、6個目を置くと一番古いコマが消えます。</p></article>
+        </div>
+        <div class="strategy"><h3>勝利するには5個すべてを残す</h3><p>消えるモードで盤面に残せる自分のコマは5個です。つまり、6個目を置く前に、その5個を一直線に並べる必要があります。黄色く点滅する最古のコマが消えたあとの形も考えながら置きましょう。</p></div>
+      </section>
+    </main>
+
+    <footer><div><strong>消えるマルバツ</strong><p>三目並べ・五目並べ・立体四目並べを無料で遊べます。</p></div><div class="footer-links"><a href="index.html">三目並べ</a><a href="gravity.html">立体四目</a><a href="how-to-play.html">遊び方</a><a href="faq.html">よくある質問</a><a href="privacy.html">プライバシーポリシー</a><a href="about.html">このサイトについて</a></div><small>&copy; <span id="year"></span> 消えるマルバツ</small></footer>
+    <script src="five.js?v=20260718-4"></script>
+  </body>
+</html>

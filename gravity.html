@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="4×4×4の立体盤を回しながら遊ぶ無料の立体四目並べ。棒を選ぶと白黒の玉が重力で下から積み上がり、立体の直線に4つ並べたら勝ちです。" />
+    <meta name="theme-color" content="#171c1b" />
+    <title>立体四目並べ | 4×4×4の重力ゲーム</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20260718-5" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.min.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body class="gravity-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="消えるマルバツ トップへ"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>消えるマルバツ</span></a>
+      <nav aria-label="サイトメニュー"><a href="index.html">三目並べ</a><a href="five.html">五目並べ</a><a href="how-to-play.html">遊び方</a><a href="faq.html">よくある質問</a></nav>
+    </header>
+
+    <main>
+      <div class="ad-space ad-top" aria-label="広告枠"><span>広告</span></div>
+
+      <section class="three-intro">
+        <p class="eyebrow">4 × 4 × 4 GRAVITY GAME</p>
+        <h1>立体四目並べ</h1>
+        <p>白と黒の玉を積み、空間の直線を見つける。</p>
+      </section>
+
+      <section class="three-game" id="gravity-game" aria-label="立体四目並べゲーム">
+        <aside class="three-toolbar" aria-label="ゲーム設定">
+          <div class="setting-group">
+            <span class="setting-label">遊び方</span>
+            <div class="segmented" role="group" aria-label="遊び方を選ぶ">
+              <button class="segment active" type="button" data-3d-mode="cpu">一人で遊ぶ</button>
+              <button class="segment" type="button" data-3d-mode="human">二人で遊ぶ</button>
+            </div>
+          </div>
+          <div class="setting-group" id="three-side-setting">
+            <span class="setting-label">あなたの順番</span>
+            <div class="segmented" role="group" aria-label="先攻後攻を選ぶ">
+              <button class="segment active" type="button" data-3d-side="B">先攻・黒</button>
+              <button class="segment" type="button" data-3d-side="W">後攻・白</button>
+            </div>
+          </div>
+          <div class="setting-group" id="three-difficulty-setting">
+            <span class="setting-label">むずかしさ</span>
+            <div class="difficulty" role="group" aria-label="難易度を選ぶ">
+              <button type="button" data-3d-difficulty="easy">かんたん</button>
+              <button class="active" type="button" data-3d-difficulty="normal">ふつう</button>
+              <button type="button" data-3d-difficulty="hard">むずかしい</button>
+            </div>
+          </div>
+          <div class="three-score" aria-label="対戦スコア">
+            <div><i class="ball-swatch black"></i><span id="black-label">あなた</span><b id="black-score">0</b></div>
+            <div><i class="ball-swatch white"></i><span id="white-label">CPU</span><b id="white-score">0</b></div>
+          </div>
+          <div class="column-picker">
+            <span class="setting-label">棒を選ぶ</span>
+            <div class="column-pad" id="column-pad" role="group" aria-label="玉を入れる棒を選ぶ"></div>
+          </div>
+          <button class="new-game" id="three-new-game" type="button">新規ゲーム</button>
+        </aside>
+
+        <div class="three-viewport" id="three-viewport">
+          <div class="three-status" id="three-status" role="status" aria-live="polite">あなた・黒の番です</div>
+          <canvas id="three-canvas" aria-label="回転できる4×4×4の立体盤面"></canvas>
+          <div class="three-level" aria-hidden="true"><span>4</span><span>3</span><span>2</span><span>1</span></div>
+        </div>
+      </section>
+
+      <div class="ad-space ad-middle" aria-label="広告枠"><span>広告</span></div>
+
+      <section class="content-section gravity-rules">
+        <p class="section-kicker">RULES</p>
+        <h2>立体四目並べのルール</h2>
+        <div class="steps">
+          <article><span>1</span><h3>棒を選ぶ</h3><p>黒が先攻です。選んだ棒に玉が入り、空いている一番下まで落ちます。</p></article>
+          <article><span>2</span><h3>下から積み上がる</h3><p>1本の棒には4個まで入ります。途中の高さへ直接置くことはできません。</p></article>
+          <article><span>3</span><h3>立体で4つ並べる</h3><p>たて・よこ・奥行き・斜めの一直線に、自分の色を4つ並べたら勝ちです。</p></article>
+        </div>
+
+        <div class="article-grid gravity-detail">
+          <article><h3>重力の考え方</h3><p>玉は必ず下から積み上がります。上の段を使うには、その棒の下の段を先に埋める必要があります。相手の玉の上に自分の玉を置くこともできます。</p></article>
+          <article><h3>立体の斜め</h3><p>同じ高さの平面にある斜めだけでなく、手前下から奥上へ伸びる斜めや、立方体の角から反対側の角を結ぶ空間対角線も勝ち筋です。</p></article>
+          <article><h3>盤面を回す</h3><p>盤面をドラッグすると好きな方向から確認できます。棒を短く押すと玉を入れ、ドラッグしたときは玉を置きません。</p></article>
+          <article><h3>置けない場所</h3><p>すでに4個積まれた棒には、それ以上置けません。すべての棒が埋まり、どちらも4つ並ばなければ引き分けです。</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer><div><strong>消えるマルバツ</strong><p>平面と立体の並べゲームを無料で遊べます。</p></div><div class="footer-links"><a href="index.html">三目並べ</a><a href="five.html">五目並べ</a><a href="how-to-play.html">遊び方</a><a href="faq.html">よくある質問</a><a href="privacy.html">プライバシーポリシー</a></div><small>&copy; <span id="year"></span> 消えるマルバツ</small></footer>
+    <script type="module" src="three-d.js?v=20260718-6"></script>
+  </body>
+</html>
