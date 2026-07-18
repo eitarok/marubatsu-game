@@ -30,15 +30,18 @@ python3 -m http.server 8123
 
 ブラウザで `http://127.0.0.1:8123` を開きます。
 
-## Cloudflare Pagesで公開
+## GitHubからCloudflare Pagesで公開
 
-1. Cloudflareの管理画面で「Workers & Pages」を開く
-2. 「Create application」から「Pages」を選ぶ
-3. 「Upload assets」を選ぶ
-4. `marubatsu-cloudflare.zip` をアップロードする
-5. プロジェクト名を決めて公開する
+このプロジェクトはGitHubの`eitarok/marubatsu-game`とCloudflare Pagesを接続しています。
 
-ビルドコマンドは不要です。
+- GitHubの`main`ブランチへプッシュすると、Cloudflare Pagesが自動で再公開します。
+- フレームワークは使用していません。
+- ビルドコマンドとビルド出力ディレクトリは空欄で公開します。
+- 公開URL: https://marubatsu-game.pages.dev
+
+手動で接続する場合は、Cloudflareの「Workers & Pages」から「Pages」→「Import an existing Git repository」を選び、`eitarok/marubatsu-game`を指定します。
+
+`marubatsu-cloudflare.zip`は、GitHubを使わずにファイルを直接アップロードする場合のバックアップです。
 
 ## 広告を掲載する前に
 
