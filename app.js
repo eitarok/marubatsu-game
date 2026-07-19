@@ -18,6 +18,8 @@ const state = {
   scores: { X: 0, O: 0 },
 };
 
+const isEnglish = document.documentElement.lang === "en";
+
 const cells = [...document.querySelectorAll(".cell")];
 const statusEl = document.querySelector("#status");
 const xLabel = document.querySelector("#x-label");
@@ -76,8 +78,8 @@ function playMove(index, player) {
 }
 
 function labelFor(player) {
-  if (state.mode === "human") return player === "X" ? "プレイヤー1" : "プレイヤー2";
-  return player === state.humanSide ? "あなた" : "CPU";
+  if (state.mode === "human") return player === "X" ? (isEnglish ? "Player 1" : "プレイヤー1") : (isEnglish ? "Player 2" : "プレイヤー2");
+  return player === state.humanSide ? (isEnglish ? "You" : "あなた") : "CPU";
 }
 
 function render() {
@@ -91,7 +93,9 @@ function render() {
     if (state.vanish && isNextToVanish) cell.classList.add("oldest");
     if (state.winner?.line.includes(index)) cell.classList.add("win");
     cell.disabled = Boolean(value || state.winner || state.draw || state.thinking || (state.mode === "cpu" && state.turn !== state.humanSide));
-    cell.setAttribute("aria-label", `${cell.getAttribute("aria-label").split("、")[0]}、${value ? (value === "X" ? "バツ" : "マル") : "空き"}`);
+    const cellName = cell.getAttribute("aria-label").split(/[、,]/)[0];
+    const markName = value ? (value === "X" ? (isEnglish ? "cross" : "バツ") : (isEnglish ? "circle" : "マル")) : (isEnglish ? "empty" : "空き");
+    cell.setAttribute("aria-label", `${cellName}${isEnglish ? ", " : "、"}${markName}`);
   });
 
   xLabel.textContent = labelFor("X");
@@ -100,22 +104,22 @@ function render() {
   document.querySelector("#o-score").textContent = state.scores.O;
 
   if (state.winner) {
-    statusEl.textContent = `${labelFor(state.winner.player)}（${state.winner.player === "X" ? "×" : "○"}）の勝ち！`;
+    statusEl.textContent = isEnglish ? `${labelFor(state.winner.player)} (${state.winner.player === "X" ? "X" : "O"}) wins!` : `${labelFor(state.winner.player)}（${state.winner.player === "X" ? "×" : "○"}）の勝ち！`;
   } else if (state.draw) {
-    statusEl.textContent = "引き分けです";
+    statusEl.textContent = isEnglish ? "It's a draw." : "引き分けです";
   } else if (state.thinking) {
-    statusEl.textContent = "CPUが考えています…";
+    statusEl.textContent = isEnglish ? "CPU is thinking..." : "CPUが考えています…";
   } else {
-    statusEl.textContent = `${labelFor(state.turn)}（${state.turn === "X" ? "×" : "○"}）の番です`;
+    statusEl.textContent = isEnglish ? `${labelFor(state.turn)}'s turn (${state.turn})` : `${labelFor(state.turn)}（${state.turn === "X" ? "×" : "○"}）の番です`;
   }
 
   document.querySelector(".rule-icon").textContent = state.vanish ? "4" : "3";
   document.querySelector("#rule-description").innerHTML = state.vanish
-    ? "<strong>消えるルール</strong><br />自分の4個目を置くと、一番古いコマが消えます。"
-    : "<strong>通常ルール</strong><br />コマは消えません。3つ並べるか、9マス埋まるまで遊びます。";
+    ? (isEnglish ? "<strong>Vanishing mode</strong><br />Your oldest mark disappears when you place your 4th mark." : "<strong>消えるルール</strong><br />自分の4個目を置くと、一番古いコマが消えます。")
+    : (isEnglish ? "<strong>Classic mode</strong><br />Marks stay on the board. Make 3 in a row or fill all 9 spaces." : "<strong>通常ルール</strong><br />コマは消えません。3つ並べるか、9マス埋まるまで遊びます。");
   document.querySelector("#piece-guide").textContent = state.vanish
-    ? "点滅しているコマが次に消えます"
-    : "コマが消えない通常のマルバツです";
+    ? (isEnglish ? "The blinking mark disappears next" : "点滅しているコマが次に消えます")
+    : (isEnglish ? "Classic mode: marks do not disappear" : "コマが消えない通常のマルバツです");
 }
 
 function immediateWinningMove(board, order, player) {

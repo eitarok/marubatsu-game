@@ -4,6 +4,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const SIZE = 4;
 const CELL_COUNT = SIZE ** 3;
 const COLUMN_COUNT = SIZE ** 2;
+const isEnglish = document.documentElement.lang === "en";
 
 function indexOf(x, y, z) {
   return x + z * SIZE + y * SIZE * SIZE;
@@ -203,12 +204,12 @@ function other(player) {
 }
 
 function labelFor(player) {
-  if (state.mode === "human") return player === "B" ? "プレイヤー1" : "プレイヤー2";
-  return player === state.humanSide ? "あなた" : "CPU";
+  if (state.mode === "human") return player === "B" ? (isEnglish ? "Player 1" : "プレイヤー1") : (isEnglish ? "Player 2" : "プレイヤー2");
+  return player === state.humanSide ? (isEnglish ? "You" : "あなた") : "CPU";
 }
 
 function colorName(player) {
-  return player === "B" ? "黒" : "白";
+  return player === "B" ? (isEnglish ? "Black" : "黒") : (isEnglish ? "White" : "白");
 }
 
 function legalColumns(heights = state.heights) {
@@ -398,11 +399,11 @@ function updateUI() {
   document.querySelector("#black-score").textContent = state.scores.B;
   document.querySelector("#white-score").textContent = state.scores.W;
 
-  if (state.winner) statusEl.textContent = `${labelFor(state.winner.player)}・${colorName(state.winner.player)}の勝ち！`;
-  else if (state.draw) statusEl.textContent = "引き分けです";
-  else if (state.thinking) statusEl.textContent = "CPUが考えています…";
-  else if (state.busy) statusEl.textContent = `${colorName(state.turn)}の玉が落ちています…`;
-  else statusEl.textContent = `${labelFor(state.turn)}・${colorName(state.turn)}の番です`;
+  if (state.winner) statusEl.textContent = isEnglish ? `${labelFor(state.winner.player)} (${colorName(state.winner.player)}) wins!` : `${labelFor(state.winner.player)}・${colorName(state.winner.player)}の勝ち！`;
+  else if (state.draw) statusEl.textContent = isEnglish ? "It's a draw." : "引き分けです";
+  else if (state.thinking) statusEl.textContent = isEnglish ? "CPU is thinking..." : "CPUが考えています…";
+  else if (state.busy) statusEl.textContent = isEnglish ? `${colorName(state.turn)} ball is dropping...` : `${colorName(state.turn)}の玉が落ちています…`;
+  else statusEl.textContent = isEnglish ? `${labelFor(state.turn)}'s turn (${colorName(state.turn)})` : `${labelFor(state.turn)}・${colorName(state.turn)}の番です`;
 
   [...columnPad.querySelectorAll("button")].forEach((button) => {
     const column = Number(button.dataset.column);
@@ -444,7 +445,7 @@ for (let column = 0; column < COLUMN_COUNT; column += 1) {
   button.type = "button";
   button.dataset.column = String(column);
   button.textContent = `${String.fromCharCode(65 + z)}${x + 1}`;
-  button.setAttribute("aria-label", `${z + 1}列目の奥行き、左から${x + 1}本目`);
+  button.setAttribute("aria-label", isEnglish ? `Row ${z + 1}, column ${x + 1}` : `${z + 1}列目の奥行き、左から${x + 1}本目`);
   button.addEventListener("mouseenter", () => setHoveredColumn(column));
   button.addEventListener("mouseleave", () => setHoveredColumn(null));
   button.addEventListener("click", () => {

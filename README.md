@@ -39,6 +39,12 @@ python3 -m http.server 8123
 - ビルドコマンドとビルド出力ディレクトリは空欄で公開します。
 - 公開URL: https://marubatsu-game.pages.dev
 
+### English version
+
+- Main game: https://marubatsu-game.pages.dev/en/
+- Vanishing Five in a Row: https://marubatsu-game.pages.dev/en/five.html
+- 3D Connect Four: https://marubatsu-game.pages.dev/en/gravity.html
+
 手動で接続する場合は、Cloudflareの「Workers & Pages」から「Pages」→「Import an existing Git repository」を選び、`eitarok/marubatsu-game`を指定します。
 
 `marubatsu-cloudflare.zip`は、GitHubを使わずにファイルを直接アップロードする場合のバックアップです。

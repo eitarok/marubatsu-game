@@ -26,6 +26,7 @@ function createWinLines() {
 
 const WIN_LINES = createWinLines();
 const boardEl = document.querySelector("#board");
+const isEnglish = document.documentElement.lang === "en";
 
 for (let index = 0; index < SIZE * SIZE; index += 1) {
   const row = Math.floor(index / SIZE) + 1;
@@ -35,8 +36,8 @@ for (let index = 0; index < SIZE * SIZE; index += 1) {
   cell.className = "cell";
   cell.dataset.cell = String(index);
   cell.setAttribute("role", "gridcell");
-  cell.dataset.label = `${row}行${col}列`;
-  cell.setAttribute("aria-label", `${row}行${col}列、空き`);
+  cell.dataset.label = isEnglish ? `Row ${row}, column ${col}` : `${row}行${col}列`;
+  cell.setAttribute("aria-label", `${cell.dataset.label}${isEnglish ? ", empty" : "、空き"}`);
   boardEl.appendChild(cell);
 }
 
@@ -88,8 +89,8 @@ function simulateMove(board, order, player, index, vanish = state.vanish) {
 }
 
 function labelFor(player) {
-  if (state.mode === "human") return player === "X" ? "プレイヤー1" : "プレイヤー2";
-  return player === state.humanSide ? "あなた" : "CPU";
+  if (state.mode === "human") return player === "X" ? (isEnglish ? "Player 1" : "プレイヤー1") : (isEnglish ? "Player 2" : "プレイヤー2");
+  return player === state.humanSide ? (isEnglish ? "You" : "あなた") : "CPU";
 }
 
 function playMove(index, player) {
@@ -116,10 +117,13 @@ function render() {
     cell.textContent = value === "X" ? "×" : value === "O" ? "○" : "";
     cell.className = "cell";
     if (value) cell.classList.add(value.toLowerCase());
-    if (state.vanish && (state.order.X[0] === index || state.order.O[0] === index)) cell.classList.add("oldest");
+    const isNextToVanish = (state.order.X.length >= 5 && state.order.X[0] === index)
+      || (state.order.O.length >= 5 && state.order.O[0] === index);
+    if (state.vanish && isNextToVanish) cell.classList.add("oldest");
     if (state.winner?.line.includes(index)) cell.classList.add("win");
     cell.disabled = Boolean(value || state.winner || state.draw || state.thinking || (state.mode === "cpu" && state.turn !== state.humanSide));
-    cell.setAttribute("aria-label", `${cell.dataset.label}、${value ? (value === "X" ? "バツ" : "マル") : "空き"}`);
+    const markName = value ? (value === "X" ? (isEnglish ? "cross" : "バツ") : (isEnglish ? "circle" : "マル")) : (isEnglish ? "empty" : "空き");
+    cell.setAttribute("aria-label", `${cell.dataset.label}${isEnglish ? ", " : "、"}${markName}`);
   });
 
   document.querySelector("#x-label").textContent = labelFor("X");
@@ -127,18 +131,18 @@ function render() {
   document.querySelector("#x-score").textContent = state.scores.X;
   document.querySelector("#o-score").textContent = state.scores.O;
 
-  if (state.winner) statusEl.textContent = `${labelFor(state.winner.player)}（${state.winner.player === "X" ? "×" : "○"}）の勝ち！`;
-  else if (state.draw) statusEl.textContent = "引き分けです";
-  else if (state.thinking) statusEl.textContent = "CPUが考えています…";
-  else statusEl.textContent = `${labelFor(state.turn)}（${state.turn === "X" ? "×" : "○"}）の番です`;
+  if (state.winner) statusEl.textContent = isEnglish ? `${labelFor(state.winner.player)} (${state.winner.player}) wins!` : `${labelFor(state.winner.player)}（${state.winner.player === "X" ? "×" : "○"}）の勝ち！`;
+  else if (state.draw) statusEl.textContent = isEnglish ? "It's a draw." : "引き分けです";
+  else if (state.thinking) statusEl.textContent = isEnglish ? "CPU is thinking..." : "CPUが考えています…";
+  else statusEl.textContent = isEnglish ? `${labelFor(state.turn)}'s turn (${state.turn})` : `${labelFor(state.turn)}（${state.turn === "X" ? "×" : "○"}）の番です`;
 
   document.querySelector(".rule-icon").textContent = state.vanish ? "6" : "5";
   document.querySelector("#rule-description").innerHTML = state.vanish
-    ? "<strong>消えるルール</strong><br />自分の6個目を置くと、一番古いコマが消えます。"
-    : "<strong>通常ルール</strong><br />コマは消えません。5つ並べるか、36マス埋まるまで遊びます。";
+    ? (isEnglish ? "<strong>Vanishing mode</strong><br />Your oldest mark disappears when you place your 6th mark." : "<strong>消えるルール</strong><br />自分の6個目を置くと、一番古いコマが消えます。")
+    : (isEnglish ? "<strong>Classic mode</strong><br />Marks stay on the board. Make 5 in a row or fill all 36 spaces." : "<strong>通常ルール</strong><br />コマは消えません。5つ並べるか、36マス埋まるまで遊びます。");
   document.querySelector("#piece-guide").textContent = state.vanish
-    ? "点滅しているコマが次に消えます"
-    : "コマが消えない通常の五目並べです";
+    ? (isEnglish ? "The blinking mark disappears next" : "点滅しているコマが次に消えます")
+    : (isEnglish ? "Classic mode: marks do not disappear" : "コマが消えない通常の五目並べです");
 }
 
 function immediateMove(board, order, player) {
